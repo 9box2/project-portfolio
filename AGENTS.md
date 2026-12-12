@@ -11,7 +11,7 @@ This repository is the public profile portfolio for KU BOMIN. Keep edits within 
 
 ## Content rules
 - Keep the 18 currently scoped projects and all explicit exclusions in CODEX_PORTFOLIO_TASK; verify exclusions before adding records.
-- Sort dated projects by representative activity date, newest first. Keep ongoing Energies research visibly marked as ongoing and second-author.
+- Sort dated projects by representative activity date, newest first. Keep ongoing IEEE Access research visibly marked as ongoing and second-author.
 - Do not turn interests into claims of expertise. Mark uncertain participation, submission, outcomes, and dates as unverified.
 - Use concise Korean prose ending in ~음, ~함, or ~임.
 - Every detail page follows the seven section headings in README_TEMPLATE.md, after its project summary and metadata.
