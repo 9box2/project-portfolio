@@ -16,6 +16,8 @@ if sum(len(p.get("awards",[])) for p in data)!=4: errors.append("expected 4 dist
 if sum(bool(p.get("authorship")) for p in data)!=3: errors.append("expected 3 authored research entries")
 excluded=["대한전기학회 대학생 작품경진대회 입찰전략 연구","재맞고 우수사례","P-프로젝트","생성형 AI 활용사례","ENSAPIA"]
 all_text="\n".join([json.dumps(data,ensure_ascii=False), (root/"README.md").read_text(encoding="utf-8")])
+for typ,color in {"Development":"2563EB", "Research":"15803D", "Proposal":"7C3AED", "Idea":"B7791F"}.items():
+    if f"badge/{typ}-{color}?style=flat" not in (root/"README.md").read_text(encoding="utf-8"): errors.append("missing GitHub README type badge: "+typ)
 for item in excluded:
     if item in all_text: errors.append("excluded project exposed: "+item)
 for p in data:
