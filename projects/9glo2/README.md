@@ -47,3 +47,4 @@ Whisper 음성 인식, K-EXAONE API, Python·SQLite 기반 로컬 저장, 공개
 [프로젝트 소개 저장소](https://github.com/9box2/9glo2-showcase)
 
 [웹사이트](https://9glo2.vercel.app/)
+

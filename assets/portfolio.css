@@ -43,3 +43,4 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 }
 @media(prefers-color-scheme:dark){:root{--page:#111315;--surface:#181b1e;--ink:#f1f3f4;--muted:#b2b8be;--line:#383d42;--link:#8ab4f8;--focus:#8ab4f8}.type-badge[data-type="Idea"]{color:#171717}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+

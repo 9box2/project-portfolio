@@ -60,3 +60,4 @@ for typ in ["Development","Research","Proposal","Idea"]:
     lines.append(" · ".join(f"[{p['title']}](projects/{p['slug']}/README.md)" for p in subset) if subset else "해당 없음")
     lines.append("")
 (ROOT / "README.md").write_text("\n".join(lines), encoding="utf-8")
+

@@ -45,3 +45,4 @@
 작업 명세서에는 문제 정의와 구매계약 구조 기획이 기재되어 있으나, 최종 제출본 기준 개인 역할과 공동 작업 범위를 추가 확인해야 함.
 
 [공모전 안내](https://www.nafi.re.kr/home/kor/board.do?menuPos=38&act=detail&idx=4498)
+

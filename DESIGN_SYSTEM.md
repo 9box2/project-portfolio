@@ -19,3 +19,4 @@ Keep the same colors in the HTML filter controls, type labels, and README badges
 - Hide nonmatching items with a simple filter; do not animate.
 - Use responsive CSS, semantic headings, reduced-motion-safe defaults, and dark-mode support.
 - No decorative dashboard, hero artwork, oversized cards, badges unrelated to type, visitor counters, or animation.
+

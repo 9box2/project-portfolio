@@ -18,3 +18,4 @@ Present KU BOMIN's selected projects clearly to external reviewers and hiring te
 - Ongoing research may be summarized only at a public-safe level. Do not publish manuscript drafts or presentation materials.
 - If a file cannot be downloaded, verified, or cleared for public sharing, omit it and report the filename and reason. Do not replace it with an invented artifact or a dead link.
 - Existing project links should be retained unless the owner explicitly asks to change them.
+

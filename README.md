@@ -62,3 +62,4 @@ AI · 데이터 분석 · 예측 · 생산관리 · 품질관리 · SCM
 ### Idea
 
 [AI 기반 복지 사각지대 발굴 및 사회보장 서비스 개선](projects/social-protection-ai/README.md) · [AI 기반 고속도로 주행 흐름 개선 UX](projects/highway-flow-ux/README.md)
+

@@ -23,3 +23,4 @@ Follow DESIGN_SYSTEM.md. Keep the GitHub README as a readable static list and us
 
 ## Review
 Run `python scripts/build_portfolio.py` and `python scripts/validate_portfolio.py`. Review changed files for PII, confidential content, working links, project counts, awards, authorship, and exclusions before commit. Do not rewrite history or force-push.
+

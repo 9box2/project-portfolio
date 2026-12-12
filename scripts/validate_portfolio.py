@@ -24,3 +24,4 @@ for f in [root/"README.md",root/"data/projects.json",*(root/"projects"/p["slug"]
     if f.exists() and private.search(f.read_text(encoding="utf-8")): errors.append("possible personal contact data: "+str(f.relative_to(root)))
 if errors: print("\n".join(errors)); sys.exit(1)
 print("PASS: 18 projects, 4 awards, 3 authorship records, exclusions absent, detail sections and deliverable paths valid, no detected email/phone.")
+

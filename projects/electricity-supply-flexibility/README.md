@@ -45,3 +45,4 @@ Notion 기록에 세 가지 핵심 주장이 정리되어 있음. 최종 원고�
 작업 명세서와 Notion 기록을 기준으로 산업 문제와 정책 주장을 정리함. 개인 발표·작성 범위는 최종 원고 확인이 필요함.
 
 [대회 안내](http://sp.electimes.com/bbs/board.php?bo_table=notice&wr_id=47)
+
