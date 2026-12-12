@@ -1,9 +1,18 @@
 import json
+import hashlib
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / "data/projects.json").read_text(encoding="utf-8"))
 (ROOT / "assets/projects-data.js").write_text("window.PORTFOLIO_PROJECTS = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+asset_version = hashlib.sha256((ROOT / "data/projects.json").read_bytes() + (ROOT / "assets/portfolio.js").read_bytes() + (ROOT / "assets/portfolio.css").read_bytes()).hexdigest()[:12]
+for page_name in ["index.html", "project.html"]:
+    page_path = ROOT / page_name
+    page_html = page_path.read_text(encoding="utf-8")
+    for asset_path in ["assets/portfolio.css", "assets/projects-data.js", "assets/portfolio.js"]:
+        page_html = re.sub(re.escape(asset_path) + r'(?:\?v=[^"]*)?"', f'{asset_path}?v={asset_version}"', page_html)
+    page_path.write_text(page_html, encoding="utf-8")
 type_label = {"Development":"Development", "Research":"Research", "Proposal":"Proposal", "Idea":"Idea"}
 awards = []
 authorship = []
