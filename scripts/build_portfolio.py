@@ -65,7 +65,7 @@ def row(p):
     details.append(f"[상세 보기 ↗](projects/{p['slug']}/README.md)")
     title = p["title"].replace("|", "\\|").replace("\n", " ")
     details = [x.replace("|", "\\|").replace("\n", " ") for x in details]
-    return f"| {date} | {anchor}**[{title}](projects/{p['slug']}/README.md)** {badge}<br>{'<br>'.join(details)} |"
+    return f"| {anchor}{date}<br>{badge} | **[{title}](projects/{p['slug']}/README.md)**<br>{'<br>'.join(details)} |"
 lines = ["# 구보민 포트폴리오", "", "AI · 데이터 분석 · 예측 · 생산관리 · 품질관리 · SCM", "",
          "데이터와 AI를 기반으로 산업의 문제를 분석하고, 실질적인 해결 방안을 탐구합니다.", "",
          "[웹 포트폴리오 및 유형별 필터 ↗](https://9box2.github.io/project-portfolio/)", "",
