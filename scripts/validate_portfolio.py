@@ -2,6 +2,14 @@ import json, re, sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 data=json.loads((root/"data/projects.json").read_text(encoding="utf-8"))
+runtime=(root/"assets/projects-data.js").read_text(encoding="utf-8") if (root/"assets/projects-data.js").exists() else ""
+prefix="window.PORTFOLIO_PROJECTS = "
+if not runtime.startswith(prefix) or not runtime.rstrip().endswith(";"): errors.append("generated runtime data file missing or malformed")
+else:
+    try:
+        runtime_data=json.loads(runtime[len(prefix):].rstrip()[:-1])
+        if len(runtime_data)!=len(data): errors.append("runtime data project count differs from source")
+    except Exception as exc: errors.append("runtime data is invalid JSON: "+str(exc))
 errors=[]
 if len(data)!=18: errors.append(f"expected 18 projects, got {len(data)}")
 if sum(bool(p.get("awards")) for p in data)!=4: errors.append("expected awards on 4 projects")

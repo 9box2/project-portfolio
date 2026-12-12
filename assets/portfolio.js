@@ -2,7 +2,7 @@ const sectionNames=["프로젝트 배경 및 목적","주요 내용 및 기능",
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const projectUrl=id=>"project.html?id="+encodeURIComponent(id);
 const prettyDate=date=>date?date.slice(5).replace("-","."):"진행 중";
-async function loadProjects(){const response=await fetch("data/projects.json");if(!response.ok)throw new Error("프로젝트 데이터를 불러오지 못함.");return response.json();}
+async function loadProjects(){if(!Array.isArray(window.PORTFOLIO_PROJECTS))throw new Error("프로젝트 데이터를 불러오지 못함.");return window.PORTFOLIO_PROJECTS;}
 function resultMarkup(project){
  const entries=[...(project.deliverables||[]).map(x=>({label:x.name,url:x.path,local:true})),...(project.external_links||[]).map(x=>({label:x.label,url:x.url,local:false}))];
  if(!entries.length)return "<span>공개 결과물 링크 확인 중</span>";

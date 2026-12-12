@@ -3,6 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / "data/projects.json").read_text(encoding="utf-8"))
+(ROOT / "assets/projects-data.js").write_text("window.PORTFOLIO_PROJECTS = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 type_label = {"Development":"Development", "Research":"Research", "Proposal":"Proposal", "Idea":"Idea"}
 awards = []
 authorship = []
