@@ -12,7 +12,7 @@ else:
     except Exception as exc: errors.append("runtime data is invalid JSON: "+str(exc))
 errors=[]
 if len(data)!=18: errors.append(f"expected 18 projects, got {len(data)}")
-if sum(bool(p.get("awards")) for p in data)!=4: errors.append("expected awards on 4 projects")
+if sum(len(p.get("awards",[])) for p in data)!=4: errors.append("expected 4 distinct award records")
 if sum(bool(p.get("authorship")) for p in data)!=3: errors.append("expected 3 authored research entries")
 excluded=["대한전기학회 대학생 작품경진대회 입찰전략 연구","재맞고 우수사례","P-프로젝트","생성형 AI 활용사례","ENSAPIA"]
 all_text="\n".join([json.dumps(data,ensure_ascii=False), (root/"README.md").read_text(encoding="utf-8")])

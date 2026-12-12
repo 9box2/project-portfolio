@@ -44,30 +44,30 @@ for p in data:
 
 dated = sorted((p for p in data if p.get("date")), key=lambda x:x["date"], reverse=True)
 ongoing = [p for p in data if not p.get("date")]
+anchor_targets = {}
+for typ in ["Development", "Research", "Proposal", "Idea"]:
+    match = next((p for p in ongoing + dated if p["type"] == typ), None)
+    if match: anchor_targets[match["slug"]] = typ.lower()
 def row(p):
     date = p.get("date","진행 중")[5:].replace("-", ".") if p.get("date") else "진행 중"
     extras = []
     if p.get("awards"): extras += p["awards"]
     if p.get("authorship"): extras += [p["authorship"]]
     extra = " · " + " · ".join(extras) if extras else ""
-    return f"| {date} | [{p['title']}](projects/{p['slug']}/README.md) · {p['type']} | {p['summary']}{extra} |"
+    anchor = f'<a id="{anchor_targets[p["slug"]]}"></a> ' if p["slug"] in anchor_targets else ""
+    return f"| {date} | {anchor}[{p['title']}](projects/{p['slug']}/README.md) · {p['type']} | {p['summary']}{extra} |"
 lines = ["# 구보민 포트폴리오", "", "AI · 데이터 분석 · 예측 · 생산관리 · 품질관리 · SCM", "",
          "데이터와 AI를 기반으로 산업의 문제를 분석하고, 실질적인 해결 방안을 탐구합니다.", "",
          "[웹 포트폴리오 및 유형별 필터 ↗](https://9box2.github.io/project-portfolio/)", "",
          "프로젝트는 대표 활동일 기준 최신순임. 참여 여부·제출·수상 등이 확인되지 않은 항목은 상세 페이지에 그 상태를 표시함.", "",
          "유형: [Development](#development) · [Research](#research) · [Proposal](#proposal) · [Idea](#idea)", ""]
-for year in sorted({p["date"][:4] for p in dated}, reverse=True):
-    lines += [f"## {year}", "", "| 날짜 | 프로젝트 · 유형 | 소개 · 확인된 실적 |", "|---|---|---|"]
-    lines += [row(p) for p in dated if p["date"].startswith(year)]
-    lines.append("")
 if ongoing:
     lines += ["## 진행 중", "", "| 날짜 | 프로젝트 · 유형 | 소개 · 확인된 실적 |", "|---|---|---|"]
     lines += [row(p) for p in ongoing]
     lines.append("")
-for typ in ["Development","Research","Proposal","Idea"]:
-    lines += [f'<a id="{typ.lower()}"></a>', f"### {typ}", ""]
-    subset = [p for p in data if p["type"] == typ]
-    lines.append(" · ".join(f"[{p['title']}](projects/{p['slug']}/README.md)" for p in subset) if subset else "해당 없음")
+for year in sorted({p["date"][:4] for p in dated}, reverse=True):
+    lines += [f"## {year}", "", "| 날짜 | 프로젝트 · 유형 | 소개 · 확인된 실적 |", "|---|---|---|"]
+    lines += [row(p) for p in dated if p["date"].startswith(year)]
     lines.append("")
 (ROOT / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
