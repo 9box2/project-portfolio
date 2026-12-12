@@ -18,7 +18,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 .result-count{margin:14px 0 0;color:var(--muted);font-size:.9rem}
 .year-heading,.ongoing-heading{margin:30px 0 0;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:1.2rem}
 .project-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:20px 0 22px;border-bottom:1px solid var(--line)}
-.project-date{padding-top:3px;color:var(--ink);font-size:1.08rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.project-date{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:3px;color:var(--ink);font-size:1.08rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .project-content{min-width:0}.project-title-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .project-title-line h3{margin:0;font-size:1.34rem;line-height:1.4;letter-spacing:-.02em}.project-title-line h3 a{color:var(--ink);text-decoration:none}.project-title-line h3 a:hover{text-decoration:underline}
 .type-badge{display:inline-block;padding:2px 10px 3px;border-radius:999px;color:#fff;font-size:.84rem;font-weight:620;line-height:1.55;white-space:nowrap}
