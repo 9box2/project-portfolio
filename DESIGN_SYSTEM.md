@@ -16,7 +16,7 @@ Keep the same colors in the HTML filter controls, type labels, and README badges
 - Type filters: All, Development, Research, Proposal, Idea. Use native buttons with accessible labels and visible focus.
 - Timeline: date at left on wide screens; stack date and project content on narrow screens.
 - Each entry shows project title, English type, one-line description, activity/participation, award or authorship when verified, and skills.
-- In the GitHub repository README timeline, place the English type badge in the left date cell directly below the date. Keep the title and project details in the right cell. The Pages timeline keeps its type badge beside the title.
+- In the GitHub repository README, use a single-column vertical timeline rather than a multi-column table. Put the date first, its English type badge directly below, then the linked project title and details. Separate project entries with thin Markdown horizontal rules. The Pages timeline keeps its date and project information in aligned columns with the type badge beside the title.
 - Hide nonmatching items with a simple filter; do not animate.
 - Use responsive CSS, semantic headings, reduced-motion-safe defaults, and dark-mode support.
 - No decorative dashboard, hero artwork, oversized cards, badges unrelated to type, visitor counters, or animation.

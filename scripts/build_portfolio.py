@@ -59,25 +59,20 @@ def row(p):
     signals = [*p.get("awards", [])]
     if p.get("authorship"): signals.append(p["authorship"])
     if signals: details.append("**" + " · ".join(signals) + "**")
-    details.append(" · ".join(p.get("skills", [])))
+    details.append("**주요 역량:** " + " · ".join(p.get("skills", [])))
     links = [f"[{x['label']}]({x['url']})" for x in p.get("external_links", [])]
-    if links: details.append("링크: " + " · ".join(links))
-    details.append(f"[상세 보기 ↗](projects/{p['slug']}/README.md)")
+    if links: details.append("**관련 링크:** " + " · ".join(links))
     title = p["title"].replace("|", "\\|").replace("\n", " ")
     details = [x.replace("|", "\\|").replace("\n", " ") for x in details]
-    return f"| {anchor}{date}<br>{badge} | **[{title}](projects/{p['slug']}/README.md)**<br>{'<br>'.join(details)} |"
+    return f"{anchor}**{date}**  \n{badge}\n\n### [{title}](projects/{p['slug']}/README.md)\n\n" + "\n\n".join(details)
 lines = ["# 구보민 포트폴리오", "", "AI · 데이터 분석 · 예측 · 생산관리 · 품질관리 · SCM", "",
          "데이터와 AI를 기반으로 산업의 문제를 분석하고, 실질적인 해결 방안을 탐구합니다.", "",
          "[웹 포트폴리오 및 유형별 필터 ↗](https://9box2.github.io/project-portfolio/)", "",
          "프로젝트는 대표 활동일 기준 최신순임. 참여 여부·제출·수상 등이 확인되지 않은 항목은 상세 페이지에 그 상태를 표시함.", "",
          "유형 필터: [Development](#development) · [Research](#research) · [Proposal](#proposal) · [Idea](#idea)", ""]
 if ongoing:
-    lines += ["## 진행 중", "", "| 날짜 | 프로젝트 정보 |", "|:---:|---|"]
-    lines += [row(p) for p in ongoing]
-    lines.append("")
+    lines += ["## 진행 중", "", "\n\n---\n\n".join(row(p) for p in ongoing), ""]
 for year in sorted({p["date"][:4] for p in dated}, reverse=True):
-    lines += [f"## {year}", "", "| 날짜 | 프로젝트 정보 |", "|:---:|---|"]
-    lines += [row(p) for p in dated if p["date"].startswith(year)]
-    lines.append("")
+    lines += [f"## {year}", "", "\n\n---\n\n".join(row(p) for p in dated if p["date"].startswith(year)), ""]
 (ROOT / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
